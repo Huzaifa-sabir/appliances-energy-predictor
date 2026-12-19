@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Welcome</h2>
+    <p>This web app uses an <strong>Artificial Neural Network (ANN)</strong> trained on the Appliances Energy Prediction dataset to estimate how much energy the appliances in a house will use during a 10-minute interval.</p>
+
+    <div class="stats">
+        <div class="stat"><span>Task</span><strong>Regression</strong></div>
+        <div class="stat"><span>Predicts</span><strong>Appliance energy (Wh)</strong></div>
+        <div class="stat"><span>Input features</span><strong>{{ n_features }}</strong></div>
+    </div>
+
+    <h3>About the model</h3>
+    <ul>
+        <li>Architecture: input layer, Dense(64, ReLU), Dense(32, ReLU), Dense(1, linear)</li>
+        <li>Training: Adam optimizer, mean squared error loss, early stopping</li>
+        <li>Preprocessing: median imputation, standard scaling of the numeric features, one-hot encoding of the day of the week</li>
+        <li>Inputs: temperature and humidity of 9 locations, outdoor weather, lights energy, and the hour, month and day of the week</li>
+    </ul>
+
+    <h3>Test-set performance</h3>
+    <div class="stats">
+        <div class="stat"><span>MAE</span><strong>{{ "%.1f"|format(metrics.MAE) }} Wh</strong></div>
+        <div class="stat"><span>RMSE</span><strong>{{ "%.1f"|format(metrics.RMSE) }} Wh</strong></div>
+        <div class="stat"><span>R&sup2;</span><strong>{{ "%.3f"|format(metrics.R2) }}</strong></div>
+    </div>
+    <p class="note">Energy use depends on what people do in the house, so predictions are estimates, not exact values.</p>
+
+    <a class="button" href="{{ url_for('predict') }}">Go to Prediction Form</a>
+</section>
+{% endblock %}

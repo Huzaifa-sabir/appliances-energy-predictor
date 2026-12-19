@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Result - Appliances Energy Predictor{% endblock %}
+{% block content %}
+<section class="card result {{ css }}">
+    <h2>Prediction Result</h2>
+    <p class="verdict">{{ prediction }} Wh</p>
+    <p>Predicted energy use of appliances for a 10-minute interval. This is <strong>{{ level }}</strong> compared with the dataset
+       (median {{ "%.0f"|format(stats.median) }} Wh, middle 50% of readings between {{ "%.0f"|format(stats.q1) }} and {{ "%.0f"|format(stats.q3) }} Wh).</p>
+    <p>Submitted time: {{ day }}, {{ month }}, hour {{ hour }}</p>
+    <p class="note">On the test set the model's average error was about {{ mae }} Wh, so treat the result as an estimate.</p>
+    <a class="button" href="{{ url_for('predict') }}">Try Another Prediction</a>
+</section>
+{% endblock %}

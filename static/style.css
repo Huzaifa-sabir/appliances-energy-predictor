@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f1f5f4; color: #1f2937; }
+header { background: #0f766e; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+header h1 { margin: 0; font-size: 1.4rem; }
+nav a { color: #fff; margin-left: 18px; text-decoration: none; font-weight: bold; }
+nav a:hover { text-decoration: underline; }
+main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+.card { background: #fff; border-radius: 10px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+h3 { margin: 22px 0 6px; color: #0f766e; }
+.stats { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0; }
+.stat { background: #ecfdf5; border-radius: 8px; padding: 12px 18px; min-width: 150px; }
+.stat span { display: block; font-size: 0.8rem; color: #475569; }
+.stat strong { font-size: 1.15rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin: 10px 0; }
+label { font-size: 0.85rem; font-weight: bold; display: flex; flex-direction: column; gap: 4px; }
+input, select { padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; background: #fff; }
+input:focus, select:focus { outline: 2px solid #14b8a6; }
+.button { display: inline-block; background: #0f766e; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-size: 1rem; cursor: pointer; text-decoration: none; margin-top: 12px; }
+.button:hover { background: #115e59; }
+.button.secondary { background: #64748b; font-size: 0.9rem; padding: 8px 14px; margin-top: 0; }
+.samples { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.error { background: #fee2e2; border-left: 5px solid #dc2626; color: #7f1d1d; padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; }
+.error ul { margin: 6px 0 0 18px; padding: 0; }
+.note { color: #64748b; font-size: 0.9rem; }
+.result.low { border-top: 8px solid #16a34a; }
+.result.typical { border-top: 8px solid #0f766e; }
+.result.high { border-top: 8px solid #dc2626; }
+.verdict { font-size: 2.2rem; font-weight: bold; margin: 10px 0; }
+.result.low .verdict { color: #16a34a; }
+.result.typical .verdict { color: #0f766e; }
+.result.high .verdict { color: #dc2626; }
+footer { text-align: center; padding: 20px; color: #64748b; font-size: 0.85rem; }

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Predict - Appliances Energy Predictor{% endblock %}
+{% block content %}
+<section class="card">
+    <h2>Enter Conditions</h2>
+    <p>Fill in <strong>all</strong> the fields, or load a real sample row to try the app.</p>
+
+    {% if errors %}
+    <div class="error">
+        <strong>Please fix the following:</strong>
+        <ul>
+            {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <div class="samples">
+        <button type="button" class="button secondary" onclick="fillSample('low')">Load low-usage sample (actual {{ "%.0f"|format(sample_actual.low) }} Wh)</button>
+        <button type="button" class="button secondary" onclick="fillSample('high')">Load high-usage sample (actual {{ "%.0f"|format(sample_actual.high) }} Wh)</button>
+        <button type="button" class="button secondary" onclick="clearForm()">Clear</button>
+    </div>
+
+    <form method="POST" action="{{ url_for('predict') }}" id="predict-form" novalidate>
+        <h3>Time</h3>
+        <div class="grid">
+            <label>Hour of day (0-23)
+                <input type="text" name="hour" value="{{ form.get('hour', '') }}" placeholder="e.g. {{ default_hour }}" autocomplete="off">
+            </label>
+            <label>Month
+                <select name="month">
+                    <option value="">Choose a month</option>
+                    {% for m in month_names %}<option value="{{ m }}" {{ 'selected' if form.get('month') == m }}>{{ m }}</option>{% endfor %}
+                </select>
+            </label>
+            <label>Day of week
+                <select name="day_of_week">
+                    <option value="">Choose a day</option>
+                    {% for d in day_names %}<option value="{{ d }}" {{ 'selected' if form.get('day_of_week') == d }}>{{ d }}</option>{% endfor %}
+                </select>
+            </label>
+        </div>
+
+        {% for title, fields in groups %}
+        <h3>{{ title }}</h3>
+        <div class="grid">
+            {% for col, label, default in fields %}
+            <label>{{ label }}
+                <input type="text" name="{{ col }}" value="{{ form.get(col, '') }}" placeholder="e.g. {{ '%.1f'|format(default) }}" autocomplete="off">
+            </label>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="button">Predict</button>
+    </form>
+</section>
+
+<script>
+    const samples = {{ samples | tojson }};
+    function fillSample(which) {
+        const s = samples[which];
+        for (const k in s) {
+            const el = document.querySelector('[name="' + k + '"]');
+            if (el) el.value = s[k];
+        }
+    }
+    function clearForm() {
+        document.querySelectorAll('#predict-form input').forEach(i => i.value = '');
+        document.querySelectorAll('#predict-form select').forEach(s => s.value = '');
+    }
+</script>
+{% endblock %}
